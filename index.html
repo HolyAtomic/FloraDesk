@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Gestion des plantes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="./js/main.js" defer></script>
+</head>
+
+<body class="bg-green-50">
+
+    <header class="bg-white shadow p-5">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-green-800">
+                🌿 FloraDesk
+            </h1>
+
+            <nav class="hidden md:flex gap-6 text-gray-600">
+                <a href="#dashboard" class="hover:text-green-700">Accueil</a>
+                <a href="#inventory" class="hover:text-green-700">Inventaire</a>
+                <a href="#weather" class="hover:text-green-700">Météo</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-5">
+
+        <section id="dashboard" class="my-8">
+            <h2 class="text-3xl font-bold text-gray-800">
+                Bienvenue chez FloraDesk 🐸
+            </h2>
+
+            <p class="text-gray-500 mt-2">
+                Gérez facilement votre pépinière.
+            </p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <p class="text-gray-500">Total des plantes</p>
+                <h3 class="text-3xl font-bold text-green-700 mt-2">24</h3>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <p class="text-gray-500">Quantité en stock</p>
+                <h3 class="text-3xl font-bold text-green-700 mt-2">1285</h3>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <p class="text-gray-500">Valeur totale</p>
+                <h3 class="text-3xl font-bold text-green-700 mt-2">48 750 DH</h3>
+            </div>
+
+        </section>
+
+        <section id="weather" class="bg-green-800 text-white p-6 rounded-xl mb-10">
+
+            <h2 class="text-xl font-bold mb-4">
+                🌫️ Météo de la pépinière
+            </h2>
+
+            <div class="flex flex-wrap gap-5 items-center">
+
+                <div>
+                    <p class="text-green-200">Ville</p>
+                    <select class="p-2 rounded text-gray-800 mt-2">
+                        <option>Nador</option>
+                        <option>Rabat</option>
+                        <option>Casablanca</option>
+                        <option>Agadir</option>
+                        <option>Marrakech</option>
+                    </select>
+                </div>
+
+                <div>
+                    <p class="text-green-200">Température</p>
+                    <h3 class="text-2xl font-bold">24°C</h3>
+                </div>
+
+                <div>
+                    <p class="text-green-200">Vent</p>
+                    <h3 class="text-2xl font-bold">12 km/h</h3>
+                </div>
+
+            </div>
+
+            <p class="mt-5 text-green-100">
+                💦 Conseil : Surveillez l'arrosage de vos plantes.
+            </p>
+
+        </section>
+
+        <section id="inventory">
+
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-5">
+
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">
+                        Notre inventaire 🌱
+                    </h2>
+
+                    <p class="text-gray-500 text-sm mt-1">
+                        Liste des plantes disponibles.
+                    </p>
+                </div>
+
+                <button class="bg-green-700 text-white px-5 py-3 rounded-lg hover:bg-green-800">
+                    + Ajouter une plante
+                </button>
+
+            </div>
+
+            <div class="bg-white p-4 rounded-xl shadow-sm mb-6 grid grid-cols-1 md:grid-cols-3 gap-3">
+
+                <input
+                    type="text"
+                    placeholder="Rechercher une plante..."
+                    class="border p-3 rounded-lg w-full"
+                >
+
+                <select class="border p-3 rounded-lg w-full">
+                    <option>Toutes les catégories</option>
+                    <option>Intérieur</option>
+                    <option>Aromatique</option>
+                    <option>Fruitier</option>
+                    <option>Succulente</option>
+                </select>
+
+                <select class="border p-3 rounded-lg w-full">
+                    <option>Trier par</option>
+                    <option>Nom A-Z</option>
+                    <option>Nom Z-A</option>
+                    <option>Prix croissant</option>
+                    <option>Prix décroissant</option>
+                </select>
+
+            </div>
+
+            <div id="plants-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        </section>
+
+        <footer class="text-center text-gray-500 text-sm py-10">
+            FloraDesk - Gestion de pépinière
+        </footer>
+
+    </main>
+
+</body>
+</html>
