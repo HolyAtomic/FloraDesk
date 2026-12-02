@@ -3,7 +3,6 @@ export function renderPlants(plants){
     if(!container){
         return
     }
-
     plants.forEach((plant) => {
         let card = document.createElement("div");
 
@@ -33,8 +32,15 @@ export function renderPlants(plants){
 
         let watering = document.createElement("p");
         watering.textContent = "Watering: " + plant.watering;
-
         card.classList.add("bg-white", "p-5", "rounded-xl", "shadow-sm", "border");
+
+        let editebtn = document.createElement("button")
+        editebtn.textContent = "Modifier"
+        editebtn.classList.add("border", "border-green-700", "text-green-700", "px-4", "py-2", "rounded-lg");
+
+        let deletebtn = document.createElement("button")
+        deletebtn.textContent = "Supprimer"
+        deletebtn.classList.add("border", "border-red-700", "text-red-700", "px-4", "py-2", "rounded-lg");
 
         card.appendChild(image);
         card.appendChild(name);
@@ -44,6 +50,8 @@ export function renderPlants(plants){
         card.appendChild(watering);
         card.appendChild(quantity);
         card.appendChild(price);
+        card.appendChild(editebtn);
+        card.appendChild(deletebtn)
 
         container.appendChild(card);
     });

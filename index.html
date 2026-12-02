@@ -20,7 +20,7 @@
 
             <nav class="hidden md:flex gap-6 text-gray-600">
                 <a href="./index.html" class="border border-green-700 text-green-700 p-2 rounded-lg">Accueil</a>
-                <a href="./inventaire.html" class="border border-green-700 text-green-700 p-2 rounded-lg">Inventaire</a>
+                <a href="#inventory" class="border border-green-700 text-green-700 p-2 rounded-lg">Inventaire</a>
             </nav>
         </div>
     </header>
@@ -46,13 +46,18 @@
 
             <div class="bg-white p-6 rounded-xl shadow-sm">
                 <p class="text-gray-500">📦 Quantité en stock</p>
-                <h3 id = "total-quantity" class="text-3xl font-bold text-green-700 mt-2"></h3>
+                <h3 id = "total-quantity" class="text-3xl font-bold text-green-700 mt-2 grid-cols-2"></h3>
             </div>
 
             <div class="bg-white p-6 rounded-xl shadow-sm">
                 <p class="text-gray-500">💰 Valeur totale</p>
-                <h3 id="total-stock-value" class="text-3xl font-bold text-green-700 mt-2"></h3>
+                <h3 id="total-stock-value" class="text-3xl font-bold text-green-700 mt-2 grid-cols-4"></h3>
             </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <p class="text-gray-500">🚨Stock critique</p>
+                <h3 id="total-critical-stock" class="text-3xl font-bold text-green-700 mt-2 grid-cols-1"></h3>
+            </div>
+
 
         </section>
 
@@ -88,6 +93,91 @@
             </p>
 
         </section>
+                <section id="inventory">
+
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-5">
+
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">
+                        Notre inventaire 🌱
+                    </h2>
+
+                    <p class="text-gray-500 text-sm mt-1">
+                        Liste des plantes disponibles.
+                    </p>
+                </div>
+
+                <button id="add-plant-btn" class="bg-green-700 text-white px-5 py-3 rounded-lg hover:bg-green-800">
+                    + Ajouter une plante
+                </button>
+
+            </div>
+
+            <div class="bg-white p-4 rounded-xl shadow-sm mb-6 grid grid-cols-1 md:grid-cols-3 gap-3">
+
+                <input
+                    type="text"
+                    placeholder="Rechercher une plante..."
+                    class="border p-3 rounded-lg w-full"
+                >
+
+                <select class="border p-3 rounded-lg w-full">
+                    <option>Toutes les catégories</option>
+                    <option>Intérieur</option>
+                    <option>Aromatique</option>
+                    <option>Fruitier</option>
+                    <option>Succulente</option>
+                </select>
+
+                <select class="border p-3 rounded-lg w-full">
+                    <option>Trier par</option>
+                    <option>Nom A-Z</option>
+                    <option>Nom Z-A</option>
+                    <option>Prix croissant</option>
+                    <option>Prix décroissant</option>
+                </select>
+
+            </div>
+
+            <div id="plants-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        </section>
+           <div id="plant-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+        <form id="plantform" class="bg-white rounded-xl shadow-xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto flex flex-col gap-3">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Ajouter une plante</h3>
+
+            <label for="plant-name" class="text-sm font-medium text-gray-700">Nom de la plante</label>
+            <input type="text" id="plant-name" placeholder="Ex: Monstera Deliciosa" name="name" class="border p-2 rounded-lg w-full" required>
+
+            <label for="plant-scientificName" class="text-sm font-medium text-gray-700">Nom scientifique</label>
+            <input type="text" id="plant-scientificName" placeholder="Ex: Monstera deliciosa" name="scientificName" class="border p-2 rounded-lg w-full" required>
+
+            <label for="plant-category" class="text-sm font-medium text-gray-700">Catégorie</label>
+            <input type="text" id="plant-category" placeholder="Ex: Plante d'intérieur" name="category" class="border p-2 rounded-lg w-full" required>
+
+            <label for="plant-exposition" class="text-sm font-medium text-gray-700">Exposition</label>
+            <input type="text" id="plant-exposition" placeholder="Ex: Lumière indirecte" name="exposition" class="border p-2 rounded-lg w-full" required>
+
+            <label for="plant-watering" class="text-sm font-medium text-gray-700">Arrosage</label>
+            <input type="text" id="plant-watering" placeholder="Ex: Modéré" name="watering" class="border p-2 rounded-lg w-full" required>
+
+            <label for="plant-quantity" class="text-sm font-medium text-gray-700">Quantité</label>
+            <input type="number" id="plant-quantity" placeholder="Ex: 30" name="quantity" min="0" class="border p-2 rounded-lg w-full" required>
+
+            <label for="plant-price" class="text-sm font-medium text-gray-700">Prix (MAD)</label>
+            <input type="number" id="plant-price" placeholder="Ex: 162.8" name="price" min="0" step="0.01" class="border p-2 rounded-lg w-full" required>
+            <label for="plant-img" class = "text-sm font-medium text-gray-700">Image</label>
+            <input type="text" id="plant-img" placeholder="Ex: https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80" name="image" class="border p-2 rounded-lg w-full" required>
+            <div class="flex justify-end gap-3 mt-4">
+                <button type="button" id="close-btn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100">
+                    Annuler
+                </button>
+                <button type="submit" id="save-btn" class="px-4 py-2 rounded-lg bg-green-700 text-white hover:bg-green-800">
+                    Ajouter
+                </button>
+            </div>
+        </form>
+    </div>
     </main>
 
 </body>
