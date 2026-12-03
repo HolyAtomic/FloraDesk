@@ -1,91 +1,183 @@
-# FloraDesk — Gestion d'Inventaire de Pépinière
+<div align="center">
 
-Application web **100 % Vanilla JavaScript** conçue pour digitaliser la gestion quotidienne du stock de la pépinière **FloraDesk** (plantes ornementales, aromatiques, fruitières et succulentes) avec suivi des KPIs métier et météo en temps réel via l'API **Open-Meteo**.
+# 🌿 FloraDesk — Gestion d'Inventaire de Pépinière
 
----
+**Application web moderne en Vanilla JavaScript pour gérer facilement le stock, les KPIs et le catalogue d'une pépinière.**
 
-## Fonctionnalités
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript_ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![JSON](https://img.shields.io/badge/Data-JSON-000000?style=for-the-badge&logo=json&logoColor=white)
 
-### Sprint 1 — Intégration, UI & Responsive
-- Structure HTML5 sémantique et accessible (ARIA, labels, focus visible, navigation clavier).
-- Interface responsive (Mobile, Tablette, Desktop) sans framework.
-- Jeu de données initial dans `data/plants.json`.
-
-### Sprint 2 — Logique JS, DOM & CRUD
-- Chargement initial de l'inventaire depuis `data/plants.json` via `fetch`.
-- **CRUD complet** : ajout, modification (modale pré-remplie) et suppression avec confirmation.
-- Validation des formulaires par **Regex**.
-- Alerte visuelle automatique **« Stock critique »** dès que `quantité <= 5`.
-- Calcul dynamique des **KPIs** via `reduce` et `filter` (total références, quantité globale, valeur financière en DH).
-
-### Sprint 3 — Asynchronisme, API Météo & Filtres
-- **Widget Météo par ville** (Open-Meteo, sans clé API) avec `async / await` et `try / catch`.
-- Affichage de la température, du vent, des précipitations et d'un conseil d'entretien adapté.
-- États d'interface complets : chargement (loader), erreur, et état vide (*empty state*).
-- Recherche dynamique (nom commun ou scientifique), filtre par catégorie et tri multi-critères (nom, prix, quantité).
-
-### Bonus
-- Persistance automatique dans `localStorage` (inventaire + dernière ville météo).
-- Déploiement (GitHub Pages / Netlify / Vercel).
-- Suivi d'arrosage, vente rapide ou export CSV.
+</div>
 
 ---
 
-## Architecture du Projet
+## 📑 Sommaire
+
+- [À propos](#-à-propos)
+- [Fonctionnalités](#-fonctionnalités)
+- [Technologies utilisées](#-technologies-utilisées)
+- [Architecture du projet](#-architecture-du-projet)
+- [Règles de validation](#-règles-de-validation)
+- [Structure des données](#-structure-des-données)
+- [Installation et lancement](#-installation-et-lancement)
+- [Feuille de route (Roadmap)](#-feuille-de-route-roadmap)
+- [Auteur](#-auteur)
+
+---
+
+## 🌱 À propos
+
+**FloraDesk** est une application web **100 % Vanilla JavaScript (ES Modules)** pensée pour digitaliser la gestion quotidienne d'une pépinière. Elle permet de consulter un inventaire de **120 plantes** (aromatiques, plantes d'intérieur, arbres fruitiers, succulentes et plantes ornementales), de suivre en temps réel des indicateurs clés de performance (**KPIs**) et d'effectuer toutes les opérations **CRUD** avec validation des formulaires.
+
+---
+
+## ✨ Fonctionnalités
+
+### 📊 Tableau de bord (KPIs dynamiques)
+- **🌱 Total des plantes** : nombre total de références en catalogue.
+- **📦 Quantité en stock** : somme globale des unités disponibles (`reduce`).
+- **💰 Valeur totale** : valorisation financière de l'inventaire en **MAD** (`reduce`).
+- **🚨 Stock critique** : compteur automatique des plantes ayant `quantité <= 5` (`filter`).
+
+### 🛠️ Gestion complète de l'inventaire (CRUD)
+- **Chargement asynchrone** des données depuis `data/plants.json` via `fetch()` et `async / await` avec gestion des erreurs (`try / catch`).
+- **Ajout** d'une nouvelle plante via une modale dédiée.
+- **Modification** d'une plante existante via une modale automatiquement pré-remplie.
+- **Suppression** sécurisée avec demande de confirmation.
+- **Badge d'alerte automatique** *« Stock critique ! »* sur chaque plante dont la quantité est inférieure ou égale à `5`.
+- **État vide (*Empty State*)** affiché lorsqu'aucune plante ne correspond à la recherche.
+
+### 🔍 Recherche, Filtrage & Tri
+- **Recherche dynamique** par nom commun ou nom scientifique.
+- **Filtre par catégorie** (*Intérieur*, *Aromatique*, *Fruitier*, *Succulente*, ou toutes les catégories).
+- **Tri multi-critères** : nom (A-Z), prix croissant/décroissant, quantité croissante/décroissante.
+
+### ✅ Validation des formulaires
+- Validation côté client par **expressions régulières (Regex)** sur les formulaires d'ajout et de modification avec affichage clair des messages d'erreur.
+
+---
+
+## 🧰 Technologies utilisées
+
+| Technologie | Rôle |
+| :--- | :--- |
+| **HTML5** | Structure sémantique, formulaires et modales |
+| **Tailwind CSS (CDN)** | Mise en page responsive (Mobile, Tablette, Desktop) et composants UI |
+| **JavaScript ES6+ (Modules)** | Logique métier, manipulation du DOM, CRUD, filtres, KPIs et validation Regex |
+| **JSON** | Base de données locale initiale (`120` plantes dans `data/plants.json`) |
+
+---
+
+## 📁 Architecture du projet
 
 ```text
 FloraDesk/
-├── index.html                      # Point d'entrée HTML5 sémantique & accessible
-├── .gitignore                      # Fichiers ignorés par Git
+├── index.html                      # Page principale, KPIs, filtres et modales Ajout/Modification
 ├── README.md                       # Documentation du projet
+├── .gitignore                      # Fichiers ignorés par Git
 ├── data/
-│   └── plants.json                 # Inventaire initial des plantes
-├── assets/
-│   └── images/
-│       └── placeholder-plant.svg   # Image de secours si aucune URL n'est fournie
-├── css/
-│   ├── variables.css               # Design tokens (couleurs, typographie, espacements)
-│   ├── base.css                    # Reset CSS, accessibilité (.sr-only, focus)
-│   └── style.css                   # Mise en page, composants et media queries
+│   └── plants.json                 # Jeu de données initial (120 plantes)
 └── js/
-    ├── main.js                     # Point d'entrée JS, initialisation et événements
-    ├── state.js                    # Gestion de l'état en mémoire & persistance localStorage
+    ├── main.js                     # Point d'entrée, initialisation, événements et validation des formulaires
+    ├── state.js                    # (Prévu) Gestion d'état & persistance localStorage
     ├── services/
-    │   ├── plantService.js         # Chargement des données depuis data/plants.json
-    │   └── weatherService.js       # Appels Open-Meteo (Géocodage + Météo actuelle)
-    ├── utils/
-    │   ├── validators.js           # Règles de validation Regex du formulaire
-    │   ├── kpi.js                  # Calculs KPIs métier (reduce / filter)
-    │   └── filters.js              # Recherche, filtrage par catégorie et tri
-    └── ui/
-        ├── renderKpis.js           # Rendu des cartes KPI du tableau de bord
-        ├── renderWeather.js        # Rendu du widget météo (loader, données, erreur)
-        ├── renderPlants.js         # Rendu de la grille des plantes & empty state
-        └── modal.js                # Gestion des modales Ajout/Édition et Suppression
+    │   ├── plantService.js         # Chargement fetch() et opérations CRUD (ajout, modification, suppression)
+    │   └── weatherService.js       # (Prévu) Appels API Open-Meteo
+    ├── ui/
+    │   ├── modal.js                # Ouverture et fermeture des modales Ajout & Modification
+    │   ├── renderKpis.js           # Affichage dynamique des 4 cartes KPI
+    │   ├── renderPlants.js         # Génération des cartes plantes, badge stock critique & empty state
+    │   └── renderWeather.js        # (Prévu) Rendu dynamique du widget météo
+    └── utils/
+        ├── filters.js              # Recherche, filtrage par catégorie et tri
+        ├── kpi.js                  # Calculs KPIs métier (reduce / filter)
+        └── validators.js           # Fonctions de validation Regex (nom, texte, quantité, prix)
 ```
 
 ---
 
-## Lancement en local
+## 🔐 Règles de validation
 
-Comme l'application utilise `fetch()` et les modules ES (`type="module"`), elle doit être servie via un serveur HTTP local (pas en ouvrant directement le fichier `file://`).
+Toutes les règles sont centralisées dans `js/utils/validators.js` :
 
-Exemples :
-- **VS Code Live Server** : clic droit sur `index.html` → *Open with Live Server*.
-- **Node.js** :
-  ```bash
-  npx vite .
-  ```
-
-Puis ouvrir `http://localhost:5500` dans le navigateur.
+| Fonction | Champs concernés | Règle Regex |
+| :--- | :--- | :--- |
+| `validateName()` | Nom de la plante | Au moins 2 lettres (accents, espaces, `-` et `'` autorisés) |
+| `validateText()` | Nom scientifique, catégorie, exposition, arrosage | Au moins 2 lettres (accents, espaces, `-` et `'` autorisés) |
+| `validateQuantity()` | Quantité | Nombre entier positif ou nul (`0`, `1`, `30`, ...) |
+| `validatePrice()` | Prix (MAD) | Nombre strictement supérieur à `0`, jusqu'à 2 décimales (`15`, `162.80`) |
 
 ---
 
-## Découpage des Sprints (5 jours)
+## 📦 Structure des données
 
-| Jour | Objectifs |
-| :--- | :--- |
-| **Jour 1** | Initialisation Git/GitHub, `data/plants.json`, structure HTML5 accessible & styles CSS (Sprint 1) |
-| **Jours 2 & 3** | Chargement JSON, CRUD complet, validation Regex, badge *Stock critique* & KPIs (Sprint 2) |
-| **Jour 4** | API Météo Open-Meteo (`async/await`), gestion erreurs/loader, recherche, filtres & tri (Sprint 3) |
-| **Jour 5** | Tests, finitions responsive/accessibilité, bonus (`localStorage`, déploiement) & documentation |
+Exemple d'objet dans `data/plants.json` :
+
+```json
+{
+  "id": "plt-025",
+  "name": "Monstera Deliciosa",
+  "scientificName": "Monstera deliciosa",
+  "category": "Plante d'intérieur",
+  "exposition": "Lumière indirecte",
+  "watering": "Modéré",
+  "quantity": 30,
+  "price": 69.5,
+  "image": "https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80"
+}
+```
+
+---
+
+## 🚀 Installation et lancement
+
+> **Important :** Comme l'application utilise `fetch()` et les modules ES (`type="module"`), elle doit être lancée via un **serveur HTTP local** (ne pas ouvrir `index.html` directement via `file://`).
+
+### 1. Cloner le dépôt
+
+```bash
+git clone https://github.com/HolyAtomic/FloraDesk.git
+cd FloraDesk
+```
+
+### 2. Lancer un serveur local (au choix)
+
+- **Avec VS Code (recommandé)** :
+  1. Installer l'extension **Live Server**.
+  2. Faire un clic droit sur `index.html` → **Open with Live Server**.
+
+- **Avec Node.js** :
+  ```bash
+  npx serve .
+  ```
+
+- **Avec Python** :
+  ```bash
+  python -m http.server 5500
+  ```
+
+Puis ouvrir `http://localhost:5500` dans votre navigateur.
+
+---
+
+## 🗺️ Feuille de route (Roadmap)
+
+- [x] Interface responsive avec Tailwind CSS
+- [x] Chargement asynchrone de 120 plantes depuis `data/plants.json` + gestion des erreurs
+- [x] CRUD complet (Ajout, Modification, Suppression avec confirmation)
+- [x] Validation des formulaires par Regex
+- [x] Calcul dynamique des 4 KPIs + alertes *Stock critique*
+- [x] Recherche dynamique, filtrage par catégorie, tri et *empty state*
+- [ ] Intégration en temps réel de l'API **Open-Meteo** dans le widget météo
+- [ ] Persistance automatique dans `localStorage`
+- [ ] Export CSV de l'inventaire
+
+---
+
+## 👤 Auteur
+
+Développé par **[HolyAtomic](https://github.com/HolyAtomic)**.
+
+Si ce projet vous a plu, n'hésitez pas à lui laisser une ⭐ sur GitHub !
