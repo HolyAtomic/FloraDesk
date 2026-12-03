@@ -7,10 +7,16 @@ export function addplants(plants, plant){
     plants.push(plant)
 }
 export function deleteplants(plants, plantid){
+    let index = plants.findIndex(plant => plant.id === plantid);
+    if (index !== -1) {
+        plants.splice(index, 1);
+    }
+}
+export function editplant(plants, plantid, newplant){
     let i = 0
     while(i < plants.length){
         if(plants[i].id === plantid){
-            plants.splice(i, 1)
+            plants[i] = newplant
             break
         }
         i++
