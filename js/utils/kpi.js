@@ -13,3 +13,6 @@ export function getTotalstockvalue(plants){
     },0)
     return result
 }
+export function gettotalcriticalstock(plants){
+    return plants.filter(plant => plant.quantity <= 5).length
+}
