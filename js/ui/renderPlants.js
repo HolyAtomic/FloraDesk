@@ -39,7 +39,12 @@ export function renderPlants(plants){
         let quantity = document.createElement("p")
         quantity.textContent = "Quantité : " + plant.quantity
         quantity.classList.add("text-sm", "text-gray-600")
-
+        if(plant.quantity <= 5){
+            let alert = document.createElement("span")
+            alert.textContent += "Stock critique !"
+            alert.classList.add("text-red-700", "font-bold", "px-2", "py-1", "rounded-lg", "bg-red-100")
+            card.appendChild(alert)
+        }
         let price = document.createElement("p")
         price.textContent = "Prix : " + plant.price + " MAD"
         price.classList.add("text-lg", "font-bold", "text-green-700", "mt-1")
