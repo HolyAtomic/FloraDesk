@@ -7,6 +7,13 @@ export function renderPlants(plants){
         return
     }
     container.innerHTML = ""
+    if(plants.length === 0){
+        let empty = document.createElement("p")
+        empty.textContent = "Aucune plante trouvée 🌱"
+        empty.classList.add("text-center","col-span-full","gap-20", "text-grey-500", "py-10", "text-lg")
+        container.appendChild(empty)
+        return
+    }
     plants.forEach((plant) => {
         let card = document.createElement("div")
         card.classList.add("bg-white", "p-5", "rounded-xl", "shadow-sm", "border", "flex", "flex-col", "gap-2")

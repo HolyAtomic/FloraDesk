@@ -1,7 +1,15 @@
 export async function getPlants() {
-    let data = await fetch("./data/plants.json");
-    let plant = await data.json();
-    return plant.plants
+    try {
+        let data = await fetch("./data/plants.json");
+        if(!data.ok){
+            throw new Error("Impossible de charger les plantes");
+        }
+        let plant = await data.json();
+        return plant.plants
+        
+    } catch (error) {
+        throw error
+    }
 }
 export function addplants(plants, plant){
     plants.push(plant)
