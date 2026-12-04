@@ -6,7 +6,7 @@ export function renderPlants(plants){
     if(!container){
         return
     }
-    container.innerHTML = ""
+    container.textContent = ""
     if(plants.length === 0){
         let empty = document.createElement("p")
         empty.textContent = "Aucune plante trouvée 🌱"
