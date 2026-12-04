@@ -4,7 +4,7 @@ import { renderPlants } from "./ui/renderPlants.js";
 import { openmodal, closemodal, closeEditModal } from "./ui/modal.js";
 import { categoryAndSorting , searching } from "./utils/filters.js";
 import { validateName, validateText, validateQuantity, validatePrice } from "./utils/validators.js";
-import { getmeteo } from "./services/weatherService.js";
+import { getmeteo, getwehather } from "./services/weatherService.js";
 
 
 document.getElementById("add-plant-btn")?.addEventListener("click", openmodal);
@@ -167,6 +167,19 @@ async function init() {
         renderKpis(plants)
         closeEditModal()
     })
+
+const city = await getmeteo("Nador");
+
+const weather = await getwehather(
+    city.latitude,
+    city.longitude
+);
+
+console.log(city.name);
+console.log(weather);
+
+    
+    
     renderPlants(plants)
     renderKpis(plants)
     searching(plants)

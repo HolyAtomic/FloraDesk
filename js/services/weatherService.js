@@ -14,3 +14,15 @@ export async function getmeteo(city){
     }
 
 }
+export async function getwehather(latitude,longitude){
+    try {
+        let search = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation&timezone=auto`)
+        if(!search.ok){
+            throw Error("Impossible de recuperer la meteo");
+        }
+        let data = await search.json()
+        return data.current
+    } catch (error) {
+        throw error
+    }
+}
