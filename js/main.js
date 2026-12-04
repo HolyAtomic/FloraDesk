@@ -2,8 +2,9 @@ import { getPlants, addplants, editplant } from "./services/plantService.js";
 import { renderKpis } from "./ui/renderKpis.js";
 import { renderPlants } from "./ui/renderPlants.js";
 import { openmodal, closemodal, closeEditModal } from "./ui/modal.js";
-import { category, searching, sorting } from "./utils/filters.js";
+import { categoryAndSorting , searching } from "./utils/filters.js";
 import { validateName, validateText, validateQuantity, validatePrice } from "./utils/validators.js";
+import { getmeteo } from "./services/weatherService.js";
 
 
 document.getElementById("add-plant-btn")?.addEventListener("click", openmodal);
@@ -80,7 +81,7 @@ async function init() {
         error.classList.add("hidden")
 
         let plant = {
-            id: "plt-" + Date.now(),
+            id: formdata.get("id"),
             name: name,
             scientificName: scientificName,
             category: plantCategory,
@@ -166,11 +167,9 @@ async function init() {
         renderKpis(plants)
         closeEditModal()
     })
-
     renderPlants(plants)
     renderKpis(plants)
     searching(plants)
-    category(plants)
-    sorting(plants)
+    categoryAndSorting(plants)
 }
 init()

@@ -10,44 +10,39 @@ export function searching(plants){
         renderPlants(result)
     })
 }
-export function category(plants){
-    let result
-    let src = document.getElementById("category")
-    if (!src) return
-    src.addEventListener("change", (e) => {
-        let searching = e.target.value.toLowerCase()
+export function categoryAndSorting(plants){
+    let categorySrc = document.getElementById("category")
+    let sortSrc = document.getElementById("trie")
+    if (!categorySrc || !sortSrc) return
+
+    function update(){
+        let searching = categorySrc.value.toLowerCase()
+        let sorting = sortSrc.value
+        let result
+
         if(searching === "toutes les catégories"){
-            result = plants
+            result = [...plants]
         }else{
             result = plants.filter(plant => {
-            return plant.category.toLowerCase().includes(searching)
-        })
+                return plant.category.toLowerCase().includes(searching)
+            })
         }
-        renderPlants(result)
-    })
-}
-export function sorting(plants){
-    let src = document.getElementById("trie")
-    if (!src) return
-    src.addEventListener("change", (e) => {
-        let sorting = e.target.value
-        let result = [...plants]
         if(sorting === "name-asc"){
-            result.sort((a ,b) => a.name.localeCompare(b.name))
+            result.sort((a, b) => a.name.localeCompare(b.name))
         }else if(sorting === "name-desc"){
-            result.sort((a,b) => b.name.localeCompare(a.name))
+            result.sort((a, b) => b.name.localeCompare(a.name))
         }else if(sorting === "price-asc"){
-            result.sort((a,b) => a.price - b.price)
+            result.sort((a, b) => a.price - b.price)
         }else if(sorting === "price-desc"){
-            result.sort((a,b) => b.price - a.price)
-        }else if(sorting === "quantite-decroissante"){
-            result.sort((a,b) => a.quantity - b.quantity)
+            result.sort((a, b) => b.price - a.price)
         }else if(sorting === "quantite-croissante"){
-            result.sort((a,b) => b.quantity - a.quantity)
-        }
-        else{
-            result = plants
+            result.sort((a, b) => a.quantity - b.quantity)
+        }else if(sorting === "quantite-decroissante"){
+            result.sort((a, b) => b.quantity - a.quantity)
         }
         renderPlants(result)
-    })
+    }
+
+    categorySrc.addEventListener("change", update)
+    sortSrc.addEventListener("change", update)
 }
