@@ -70,24 +70,30 @@
 
                 <div>
                     <p class="text-green-200">Ville</p>
-                    <input type="text" placeholder="Ex : Casablanca" class="p-2 rounded text-gray-800 mt-2">
+                    <input id="meteo-search" type="text" placeholder="Ex : Casablanca" class="p-2 rounded-lg text-gray-800 mt-2">
+                    <button id="submit" type="button" id="search-weather-btn" class="bg-white text-green-800 px-4 py-2 rounded-lg hover:bg-green-100 transition">
+                        Rechercher
+                    </button>
+                    <p  id="weather-message"    class="text-sm mt-2"    aria-live="polite"></p>
                 </div>
 
                 <div>
                     <p class="text-green-200">Température</p>
-                    <h3 class="text-2xl font-bold">24°C</h3>
+                    <h3 id="temperature"  class="text-2xl font-bold">------</h3>
                 </div>
 
                 <div>
                     <p class="text-green-200">Vent</p>
-                    <h3 class="text-2xl font-bold">12 km/h</h3>
+                    <h3 id="vent" class="text-2xl font-bold">------</h3>
+                </div>
+                <div>
+                    <p class="text-green-200">Precipitation</p>
+                    <h3 id="precipitation" class="text-2xl font-bold">------</h3>
                 </div>
 
             </div>
 
-            <p class="mt-5 text-green-100">
-                💦 Conseil : Surveillez l'arrosage de vos plantes.
-            </p>
+            <p id="conseil" class="mt-5 text-green-100"></p>
 
         </section>
         <section id="inventory">

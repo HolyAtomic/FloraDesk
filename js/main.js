@@ -5,6 +5,7 @@ import { openmodal, closemodal, closeEditModal } from "./ui/modal.js";
 import { categoryAndSorting , searching } from "./utils/filters.js";
 import { validateName, validateText, validateQuantity, validatePrice } from "./utils/validators.js";
 import { getmeteo, getwehather } from "./services/weatherService.js";
+import { rendermeteo } from "./ui/renderWeather.js";
 
 
 document.getElementById("add-plant-btn")?.addEventListener("click", openmodal);
@@ -20,7 +21,7 @@ async function init() {
         console.log(error)
 
         let container = document.getElementById("plants-container")
-        container.innerHTML = ""
+        container.textContent = ""
         let mssg = document.createElement("h1")
         mssg.textContent = "Impossible de charger les plantes. Veuillez réessayer."
         mssg.classList.add("text-center", "text-red-900","col-span-full","py-10","text-lg") 
@@ -168,21 +169,51 @@ async function init() {
         closeEditModal()
     })
 
-const city = await getmeteo("Nador");
 
-const weather = await getwehather(
-    city.latitude,
-    city.longitude
-);
+    let cityInput = document.getElementById("meteo-search");
+    let searchBtn = document.getElementById("submit");
+    let mssg = document.getElementById("weather-message");
 
-console.log(city.name);
-console.log(weather);
+    searchBtn.addEventListener("click", async () => {
+        let cityName = cityInput.value.trim();
 
+        if (!cityName) {
+            mssg.textContent = "Veuillez saisir une ville.";
+            mssg.classList.remove("text-green-100");
+            mssg.classList.add("text-red-200");
+            return;
+        }
+
+        mssg.classList.remove("text-red-200");
+        mssg.classList.add("text-green-100");
+        mssg.textContent = "Chargement de la météo...";
+
+        try {
+            let city = await getmeteo(cityName);
+
+            let weather = await getwehather(
+                city.latitude,
+                city.longitude
+            );
+
+            rendermeteo(weather)
+
+            mssg.textContent = `Météo de ${city.name} mise à jour !`;
+            
+        } catch (error) {
+            console.error(error);
+            
+            mssg.textContent = error.message;
+            mssg.classList.remove("text-green-100");
+            mssg.classList.add("text-red-200");
+        }
+    });
     
     
     renderPlants(plants)
     renderKpis(plants)
     searching(plants)
     categoryAndSorting(plants)
+
 }
 init()
